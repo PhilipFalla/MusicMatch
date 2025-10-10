@@ -14,9 +14,8 @@ def get_spotify_client():
         scope="playlist-read-private"
     )
 
-def get_songs_from_playlist(access_token):
+def get_songs_from_playlist(access_token, playlist_link):
     sp = spotipy.Spotify(auth=access_token)
-    playlist_link = os.getenv("PLAYLIST_LINK")  # or pass it dynamically
     playlist_id = playlist_link.split("/")[-1].split("?")[0]
 
     tracks = sp.playlist_tracks(playlist_id)
