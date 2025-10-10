@@ -124,7 +124,8 @@ def done():
     logger.info("Done received. Songs stored: %d", len(songs_data))
     if songs_data:
         logger.debug("Saving ELOs: %s", [(s.name, s.elo) for s in songs_data[:10]])
-        save_to_csv(songs_data, output_path="MusicMatch/game_results.csv")
+        # Save under MusicMatch/Results
+        save_to_csv(songs_data, output_path=os.path.join("MusicMatch", "Results", "game_results.csv"))
     return redirect("/")
 
 if __name__ == "__main__":

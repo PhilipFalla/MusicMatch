@@ -1,5 +1,7 @@
 import random
 import pandas as pd
+import os
+import matplotlib.pyplot as plt
 
 def expectancy(song1_rating, song2_rating):
     # Expected score of player/song1 vs song2 per Elo formula
@@ -51,11 +53,30 @@ def simulate_tournament(songs, rounds=100):
         if song_b:
             simulate_game(song_a, song_b)
 
-def save_to_csv(songs, output_path="simulation_results.csv"):
+def save_to_csv(songs, output_path=os.path.join("MusicMatch", "Results", "simulation_results.csv")):
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     df = pd.DataFrame({
         "name": [s.name for s in songs],
-        "elo": [s.elo for s in songs]
+        "elo": [round(s.elo, 2) for s in songs]
     })
     df.sort_values(by="elo", ascending=False, inplace=True)
     df.to_csv(output_path, index=False)
     print(f"✅ Results saved to {output_path}")
+
+
+def graph_elo_distribution(songs, output_dir=os.path.join("MusicMatch", "Results"), filename="elo_distribution.png"):
+    """Save a histogram of Elo ratings to an image under the given directory."""
+    if not songs:
+        return
+    os.makedirs(output_dir, exist_ok=True)
+    values = [s.elo for s in songs]
+    plt.figure(figsize=(8, 5))
+    plt.hist(values, bins=20, color="#4C8BF5", edgecolor="#ffffff")
+    plt.title("Elo Rating Distribution")
+    plt.xlabel("Elo")
+    plt.ylabel("Count")
+    plt.tight_layout()
+    out_path = os.path.join(output_dir, filename)
+    plt.savefig(out_path)
+    plt.close()
+    print(f"📊 Histogram saved to {out_path}")
