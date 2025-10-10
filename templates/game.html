@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Pick Your Favorite Song</h1>
+    {% for song in songs %}
+      <div>
+        <p>{{ song.name }} - {{ song.artist }}</p>
+        {% if song.preview %}
+          <audio controls src="{{ song.preview }}"></audio>
+        {% else %}
+          <p>No preview available</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </body>
+</html>

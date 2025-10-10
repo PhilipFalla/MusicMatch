@@ -50,7 +50,7 @@ def simulate_tournament(songs, rounds=100):
         if song_b:
             simulate_game(song_a, song_b)
 
-def save_results_to_csv(songs, output_path="simulation_results.csv"):
+def save_to_csv(songs, output_path="simulation_results.csv"):
     df = pd.DataFrame({
         "name": [s.name for s in songs],
         "elo": [s.elo for s in songs]
