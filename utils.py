@@ -2,7 +2,8 @@ import random
 import pandas as pd
 
 def expectancy(song1_rating, song2_rating):
-    exponent = (song1_rating - song2_rating) / 400
+    # Expected score of player/song1 vs song2 per Elo formula
+    exponent = (song2_rating - song1_rating) / 400
     song_expectancy = 1 / (1 + 10**exponent)
     return song_expectancy
 
@@ -17,8 +18,8 @@ def simulate_game(song_a, song_b):
     winner = song_a if random.random() < expected_a else song_b
     loser = song_b if winner == song_a else song_a
 
-    song_a.elo = new_rating(song_a.elo, expected_a, 1 if song_a == winner else 0)
-    song_b.elo = new_rating(song_b.elo, expected_b, 1 if song_b == winner else 0)
+    song_a.elo = new_rating(song_a.elo, 1 if song_a == winner else 0, expected_a)
+    song_b.elo = new_rating(song_b.elo, 1 if song_b == winner else 0, expected_b)
 
     return winner, loser
 
